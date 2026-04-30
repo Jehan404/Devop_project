@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Document{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Upload Center</p>
+    <h1>Submit a citizen document</h1>
+    <p class="lede">Store a verified record in HDFS with a structured state and citizen ID.</p>
+  </div>
+  <div class="badge">HDFS-backed storage</div>
+</section>
+
+<section class="panel">
+  <form id="upload-form" class="form-grid" method="post" enctype="multipart/form-data">
+    <div class="field">
+      <label for="state">State</label>
+      <input type="text" id="state" name="state" value="{{ state }}" required />
+      <p class="hint">Use letters, numbers, dash, or underscore only.</p>
+    </div>
+    <div class="field">
+      <label for="citizen_id">Citizen ID</label>
+      <input type="text" id="citizen_id" name="citizen_id" value="{{ citizen_id }}" required />
+      <p class="hint">Example: 8745-2024-A</p>
+    </div>
+    <div class="field full">
+      <label for="file">Select file</label>
+      <div class="drop-zone" id="drop-zone">
+        <input type="file" id="file" name="file" required />
+        <div class="drop-content">
+          <p class="drop-title">Drag and drop a file here</p>
+          <p class="drop-subtitle">or click to browse</p>
+          <p class="drop-file" id="drop-file">No file selected</p>
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" type="submit">Upload document</button>
+      <span class="status" id="upload-status">Ready to upload.</span>
+    </div>
+  </form>
+
+  <div class="alert-stack">
+    {% if message %}
+      <div class="alert alert-success">{{ message }}</div>
+    {% endif %}
+    {% if error %}
+      <div class="alert alert-warn">{{ error }}</div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="info-grid">
+  <div class="info-card">
+    <h3>Before you upload</h3>
+    <p>Make sure the citizen ID matches the official registry to keep records consistent.</p>
+  </div>
+  <div class="info-card">
+    <h3>After upload</h3>
+    <p>Use the search page to locate the document and stream it immediately.</p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Search Records{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Record Search</p>
+    <h1>Find a citizen record</h1>
+    <p class="lede">Search by state and citizen ID to view all uploaded documents.</p>
+  </div>
+  <div class="badge">Streaming preview enabled</div>
+</section>
+
+<section class="panel">
+  <form class="form-grid" method="post">
+    <div class="field">
+      <label for="state">State</label>
+      <input type="text" id="state" name="state" value="{{ state }}" required />
+    </div>
+    <div class="field">
+      <label for="citizen_id">Citizen ID</label>
+      <input type="text" id="citizen_id" name="citizen_id" value="{{ citizen_id }}" required />
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" type="submit">Search records</button>
+    </div>
+  </form>
+
+  <div class="alert-stack">
+    {% if error %}
+      <div class="alert alert-warn">{{ error }}</div>
+    {% endif %}
+  </div>
+</section>
+
+{% if files is defined %}
+  <section class="panel">
+    <div class="list-header">
+      <div>
+        <h2>Search results</h2>
+        <p class="lede">{{ files|length if files else 0 }} document(s) found.</p>
+      </div>
+      <div class="field compact">
+        <label for="filter">Filter list</label>
+        <input type="text" id="filter" placeholder="Type to filter" data-filter="file-list" />
+      </div>
+    </div>
+
+    {% if files %}
+      <ul class="file-list" id="file-list">
+        {% for f in files %}
+          <li class="file-item">
+            <div>
+              <p class="file-name">{{ f }}</p>
+              <span class="file-meta">Stored in {{ state }}</span>
+            </div>
+            <a class="btn btn-ghost" href="{{ url_for('view_file', state=state, filename=f) }}" target="_blank">View</a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="empty">No documents found for this citizen ID.</div>
+    {% endif %}
+  </section>
+{% endif %}
+{% endblock %}

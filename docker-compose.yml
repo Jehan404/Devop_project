@@ -1,0 +1,55 @@
+version: "3.8"
+
+services:
+  namenode:
+    image: bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8
+    container_name: hdfs-namenode
+    environment:
+      - CLUSTER_NAME=test
+      - CORE_CONF_fs_defaultFS=hdfs://namenode:8020
+      - HDFS_CONF_dfs_webhdfs_enabled=true
+    ports:
+      - "9870:9870"
+      - "9000:9000"
+    networks:
+      - hdfsnet
+
+  datanode1:
+    image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+    container_name: hdfs-datanode-1
+    environment:
+      - CORE_CONF_fs_defaultFS=hdfs://namenode:8020
+    networks:
+      - hdfsnet
+    depends_on:
+      - namenode
+
+  datanode2:
+    image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+    container_name: hdfs-datanode-2
+    environment:
+      - CORE_CONF_fs_defaultFS=hdfs://namenode:8020
+    networks:
+      - hdfsnet
+    depends_on:
+      - namenode
+
+  uploader:
+    build: ./uploader
+    container_name: uploader-app
+    environment:
+      - HDFS_URL=http://namenode:9870
+      - HDFS_USER=hdfs
+      - HDFS_BASE_DIR=/citizen_records
+    ports:
+      - "5000:5000"
+    networks:
+      - hdfsnet
+    depends_on:
+      - namenode
+      - datanode1
+      - datanode2
+
+networks:
+  hdfsnet:
+    driver: bridge

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}E-Gov Document Portal{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">E-Gov Document Portal</p>
+    <h1>Secure records, faster access, clearer service.</h1>
+    <p class="lede">
+      Store citizen records in HDFS with a modern workflow for uploads and
+      verified retrieval. Built for transparency and speed.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ url_for('upload') }}">Upload a document</a>
+      <a class="btn btn-ghost" href="{{ url_for('search') }}">Search records</a>
+    </div>
+  </div>
+  <div class="hero-panel">
+    {% if error %}
+      <div class="alert alert-warn">{{ error }}</div>
+    {% endif %}
+    <div class="stat-grid">
+      <div class="stat-card">
+        <p class="stat-label">Total states</p>
+        <p class="stat-value">{{ stats.states }}</p>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">Documents managed</p>
+        <p class="stat-value">{{ stats.files }}</p>
+      </div>
+    </div>
+    <div class="note-card">
+      <p class="note-title">Recent activity</p>
+      <p class="note-body">Uploads and searches are logged for audit trails.</p>
+    </div>
+  </div>
+</section>
+
+<section class="feature-grid">
+  <article class="feature-card">
+    <h3>Verified uploads</h3>
+    <p>Each file is stored under a state and citizen ID partition in HDFS.</p>
+  </article>
+  <article class="feature-card">
+    <h3>Instant retrieval</h3>
+    <p>Search by citizen ID and stream files directly in the browser.</p>
+  </article>
+  <article class="feature-card">
+    <h3>Resilient storage</h3>
+    <p>HDFS replication protects records across multiple data nodes.</p>
+  </article>
+</section>
+
+<section class="cta">
+  <div>
+    <h2>Ready to modernize record access?</h2>
+    <p>Start by uploading a document or search existing files.</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('upload') }}">Get started</a>
+</section>
+{% endblock %}
