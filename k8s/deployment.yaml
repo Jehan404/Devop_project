@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: egov-uploader
+  labels:
+    app: egov-uploader
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: egov-uploader
+  template:
+    metadata:
+      labels:
+        app: egov-uploader
+    spec:
+      containers:
+        - name: egov-uploader
+          image: Jehan404/egov-uploader:latest
+          ports:
+            - containerPort: 5000
+          env:
+            - name: HDFS_URL
+              value: "http://host.minikube.internal:9870"
+            - name: HDFS_USER
+              value: "hdfs"
+            - name: HDFS_BASE_DIR
+              value: "/citizen_records"
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 5000
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 5000
+            initialDelaySeconds: 10
+            periodSeconds: 10
